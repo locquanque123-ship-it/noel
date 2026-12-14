@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #1b3b5a, #070d16);
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      overflow: hidden;
+    }
+    h1 {
+      margin-bottom: 20px;
+      text-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
+    }
+    .tree {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+    .star {
+      font-size: 36px;
+      color: gold;
+      text-shadow: 0 0 15px gold;
+      margin-bottom: 4px;
+    }
+    .layer {
+      width: 0;
+      height: 0;
+      border-left: solid transparent;
+      border-right: solid transparent;
+      border-bottom: solid #1e7f43;
+      margin-top: -18px;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+    }
+    .l1 { border-left-width: 45px; border-right-width: 45px; border-bottom-width: 60px; margin-top: 0; }
+    .l2 { border-left-width: 70px; border-right-width: 70px; border-bottom-width: 80px; }
+    .l3 { border-left-width: 95px; border-right-width: 95px; border-bottom-width: 100px; }
+    .trunk {
+      width: 34px;
+      height: 45px;
+      background: #6b3e26;
+      border-radius: 4px;
+    }
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: #fff;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(105vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Giáng Sinh An Lành!</h1>
+  <div class="tree">
+    <div class="star">★</div>
+    <div class="layer l1"></div>
+    <div class="layer l2"></div>
+    <div class="layer l3"></div>
+    <div class="trunk"></div>
+  </div>
+
+  <script>
+    setInterval(() => {
+      const snow = document.createElement("div");
+      snow.className = "snowflake";
+      snow.textContent = "❄";
+      snow.style.left = Math.random() * 100 + "vw";
+      snow.style.fontSize = (Math.random() * 12 + 10) + "px";
+      snow.style.opacity = Math.random();
+      const duration = Math.random() * 4 + 3;
+      snow.style.animationDuration = duration + "s";
+      document.body.appendChild(snow);
+      setTimeout(() => snow.remove(), duration * 1000);
+    }, 150);
+  </script>
+</body>
+</html>
